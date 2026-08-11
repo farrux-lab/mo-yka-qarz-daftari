@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qarz Daftari | Zamonaviy</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --secondary: #a855f7;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --success-hover: #059669;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .tab-button {
+            padding: 14px 30px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--glass-bg);
+            color: #fff;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.5);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-card.danger-card .stat-value {
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+            color: var(--danger);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 50px;
+            border-radius: 16px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            opacity: 0.5;
+        }
+
+        .debtors-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .debtor-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .debtor-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+            transform: translateY(-4px) scale(1.01);
+        }
+
+        .debtor-card.paid {
+            border-color: #a7f3d0;
+            background: #f0fdf4;
+            opacity: 0.8;
+        }
+
+        .debtor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .debtor-info h3 {
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .debtor-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .debtor-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            background: #e0e7ff;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .debtor-card.paid .debtor-amount {
+            color: var(--success);
+            background: #d1fae5;
+        }
+
+        .time-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .time-info.expired {
+            background: #fef2f2;
+            color: var(--danger);
+        }
+
+        .debtor-status {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .debtor-status.pending { background: #fef3c7; color: #d97706; }
+        .debtor-status.expired { background: #fee2e2; color: var(--danger); }
+        .debtor-status.paid { background: #d1fae5; color: var(--success); }
+
+        .debtor-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            min-width: 140px;
+        }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: var(--success-hover); transform: translateY(-2px); }
+        
+        .btn-danger { background: #f87171; color: white; }
+        .btn-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
+
+        .btn-add { background: #3b82f6; color: white; }
+        .btn-add:hover { background: #2563eb; transform: translateY(-2px); }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            font-size: 16px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 2px dashed #cbd5e1;
+            font-weight: 500;
+        }
+
+        .notification-badge {
+            background: var(--danger);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; gap: 16px; }
+            header h1 { font-size: 2.2em; }
+            .tabs { flex-direction: column; }
+            .tab-content { padding: 24px; }
+            .debtor-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .debtor-amount { align-self: flex-start; }
+            .debtor-actions { flex-direction: column; }
+            .btn-action { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Qarz Daftari</h1>
+            <p>Qarzlarni zamonaviy va oson boshqarish tizimi</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" id="tab-add-debt" onclick="switchTab('add-debt', this)">
+                <span style="font-size: 20px;">➕</span> Qarz Qo'shish
+            </button>
+            <button class="tab-button" id="tab-debtors" onclick="switchTab('debtors', this)">
+                <span style="font-size: 20px;">👥</span> Qarzdorlar 
+                <span class="notification-badge" id="notification-count" style="display:none;"></span>
+            </button>
+        </div>
+
+        <div id="add-debt" class="tab-content active">
+            <h2 style="margin-bottom: 24px; font-size: 1.6rem; color: var(--text-main);">Yangi Qarz Ma'lumotlari</h2>
+            <form onsubmit="addDebt(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">👤 F.I.SH:</label>
+                        <input type="text" id="name" required placeholder="Ism va familiya">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">📱 Telefon Raqami:</label>
+                        <input type="tel" id="phone" required placeholder="+998 90 123 45 67">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemType">📦 Xizmat Turi:</label>
+                        <select id="itemType" required>
+                            <option value="Mashina yuvish">Mashina yuvish</option>
+                            <option value="Gilam yuvish">Gilam yuvish</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">📅 Qaytarish Sanasi:</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row" style="grid-template-columns: 1fr;">
+                    <div class="form-group">
+                        <label for="amount">💰 Qarz Miqdori (so'm):</label>
+                        <input type="number" id="amount" required placeholder="0" min="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Qarzni Saqlash</button>
+            </form>
+        </div>
+
+        <div id="debtors" class="tab-content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-debtors">0</div>
+                    <div class="stat-label">Faol Qarzdorlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-amount">0</div>
+                    <div class="stat-label">Jami Qarz (so'm)</div>
+                </div>
+                <div class="stat-card danger-card" style="background: linear-gradient(135deg, #fef2f2 0%, #fff 100%); border-color: #fecaca;">
+                    <div class="stat-value" id="expired-count">0</div>
+                    <div class="stat-label" style="color: var(--danger);">Muddati O'tgan</div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Ism yoki raqam orqali qidiring..." onkeyup="searchDebtors()">
+            </div>
+
+            <div id="debtorsContainer" class="debtors-list">
+                <!-- Javascript orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Oyna -->
+    <div id="extraDebtModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Yana summa qo'shish</h3>
+            <input type="number" id="extraAmount" placeholder="Qo'shiladigan summa (so'm)" min="1">
+            <input type="hidden" id="extraDebtId">
+            <div class="modal-buttons">
+                <button class="btn-action btn-add" style="margin:0; width:100%; color: white;" onclick="confirmExtraDebt()">➕ Qo'shish</button>
+                <button class="btn-action btn-danger" style="margin:0; width:100%;" onclick="closeExtraModal()">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let debts = JSON.parse(localStorage.getItem('debts')) || [];
+
+        function switchTab(tabName, clickedBtn = null) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            } else {
+                document.getElementById('tab-' + tabName).classList.add('active');
+            }
+
+            if (tabName === 'debtors') {
+                displayDebtors();
+                updateStats();
+            }
+        }
+
+        function addDebt(e) {
+            e.preventDefault();
+
+            const newDebt = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                itemType: document.getElementById('itemType').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                dueDate: document.getElementById('dueDate').value,
+                dateAdded: new Date().toLocaleDateString('uz-UZ'),
+                paid: false,
+                paidDate: null
+            };
+
+            debts.push(newDebt);
+            localStorage.setItem('debts', JSON.stringify(debts));
+            document.querySelector('form').reset();
+            
+            switchTab('debtors');
+        }
+
+        function displayDebtors() {
+            const container = document.getElementById('debtorsContainer');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            
+            const filteredDebts = debts.filter(debt => 
+                debt.name.toLowerCase().includes(searchVal) ||
+                debt.phone.includes(searchVal)
+            ).sort((a, b) => (a.paid === b.paid) ? 0 : a.paid ? 1 : -1);
+
+            if (filteredDebts.length === 0) {
+                container.innerHTML = '<div class="empty-message">Qarzdorlar topilmadi.</div>';
+                return;
+            }
+
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            container.innerHTML = filteredDebts.map(debt => {
+                const due = new Date(debt.dueDate);
+                due.setHours(0,0,0,0);
+                const isExpired = due < today && !debt.paid;
+                const status = debt.paid ? 'paid' : isExpired ? 'expired' : 'pending';
+                const statusText = status === 'paid' ? 'To\'langan' : status === 'expired' ? 'Muddati Tugadi' : 'Kutilmoqda';
+                const itemName = debt.itemType ? debt.itemType : 'Kiritilmagan';
+
+                return `
+                    <div class="debtor-card ${debt.paid ? 'paid' : ''}">
+                        <div class="debtor-header">
+                            <div class="debtor-info">
+                                <h3>${debt.name}</h3>
+                                <p>📱 ${debt.phone}</p>
+                                <p>📦 Xizmat: <b>${itemName}</b></p>
+                            </div>
+                            <div class="debtor-amount">${debt.amount.toLocaleString('uz-UZ')} so'm</div>
+                        </div>
+
+                        <div class="time-info ${isExpired ? 'expired' : ''}">
+                            <span>📅 Qaytarish sanasi: <b>${formatDate(debt.dueDate)}</b></span>
+                            <span class="debtor-status ${status}">${statusText}</span>
+                        </div>
+
+                        <div class="debtor-actions">
+                            ${!debt.paid ? `<button class="btn-action btn-add" onclick="openExtraModal(${debt.id})">➕ Yana qo'shish</button>` : ''}
+                            ${!debt.paid ? `<button class="btn-action btn-success" onclick="markAsPaid(${debt.id})">✅ To'landi</button>` : ''}
+                            <button class="btn-action btn-danger" onclick="deleteDebt(${debt.id})">🗑️ O'chirish</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openExtraModal(id) {
+            document.getElementById('extraDebtId').value = id;
+            document.getElementById('extraAmount').value = '';
+            document.getElementById('extraDebtModal').style.display = 'flex';
+        }
+
+        function closeExtraModal() {
+            document.getElementById('extraDebtModal').style.display = 'none';
+        }
+
+        function confirmExtraDebt() {
+            const id = parseInt(document.getElementById('extraDebtId').value);
+            const extraAmount = parseFloat(document.getElementById('extraAmount').value);
+            
+            if (extraAmount && extraAmount > 0) {
+                const debtIndex = debts.findIndex(d => d.id === id);
+                if (debtIndex !== -1) {
+                    debts[debtIndex].amount += extraAmount;
+                    localStorage.setItem('debts', JSON.stringify(debts));
+                    displayDebtors();
+                    updateStats();
+                    closeExtraModal();
+                }
+            } else {
+                alert("Iltimos, to'g'ri summa kiriting!");
+            }
+        }
+
+        function markAsPaid(id) {
+            const debt = debts.find(d => d.id === id);
+            if (debt) {
+                debt.paid = true;
+                debt.paidDate = new Date().toLocaleDateString('uz-UZ');
+                localStorage.setItem('debts', JSON.stringify(debts));
+                displayDebtors();
+                updateStats();
+            }
+        }
+
+        function deleteDebt(id) {
+            if (confirm('Ushbu ma\'lumotni butunlay o\'chirib tashlaysizmi?')) {
+                debts = debts.filter(d => d.id !== id);
+                localStorage.setItem('debts', JSON.stringify(debts));
+                displayDebtors();
+                updateStats();
+            }
+        }
+
+        function searchDebtors() {
+            displayDebtors();
+        }
+
+        function updateStats() {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            const unpaidDebts = debts.filter(d => !d.paid);
+            const expiredDebts = unpaidDebts.filter(d => {
+                const due = new Date(d.dueDate);
+                due.setHours(0,0,0,0);
+                return due < today;
+            });
+
+            document.getElementById('total-debtors').textContent = unpaidDebts.length;
+            document.getElementById('total-amount').textContent = unpaidDebts.reduce((sum, d) => sum + d.amount, 0).toLocaleString('uz-UZ');
+            document.getElementById('expired-count').textContent = expiredDebts.length;
+
+            const badge = document.getElementById('notification-count');
+            if (expiredDebts.length > 0) {
+                badge.textContent = expiredDebts.length;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function formatDate(dateStr) {
+            if(!dateStr) return "Kiritilmagan";
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('uz-UZ', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        window.addEventListener('load', () => {
+            updateStats();
+        });
+    </script>
+</body>
+</html>
